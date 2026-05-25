@@ -1,0 +1,27 @@
+{% extends "core/base.html" %}
+{% block title%} Scanner {% endblock title %}
+{% block content %}
+    <div class="center-container">
+        <div class="container">
+            <h1>Scanner</h1>
+            {% comment %} <p>Welcome to the Scanner page. This is where you can scan QR codes.</p> {% endcomment %}
+            <form action="{% url 'scanner' %}" method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                <label for="mobile_number" id="mobile-number-label">Enter Mobile Number:</label>
+                <input type="text" name="mobile_number" id="mobile_number" placeholder="Enter mobile number" required pattern="\d{10}">
+                <span class="text-text danger mobile_number-error"></span>
+                 
+                 <label for="qr_image" class="form-control" id="qr-image-label">Upload QR Image:</label>
+                 <input type="file" name="qr_image" id="qr_image" accept="image/*" required>
+                 <span class="text-text danger qr_image_err"></span>
+                <button type="submit">Scan QR Code</button>
+            </form>
+            {% if result %}
+            <p>{{ result }}</p>
+            {% endif %}
+            {% if error %}
+            <p>{{ error }}</p>
+            {% endif %}
+        </div>
+    </div>
+{% endblock content %}

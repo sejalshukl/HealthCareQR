@@ -1,0 +1,30 @@
+<!Doctype html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Home{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'core/css/style.css' %}">
+</head>
+<body>
+    <header>
+        <h1>Django QR Code Scanner</h1>
+        <nav>
+            {% comment %} <li><a href="{% url 'home' %}">Home</a></li>
+            <li><a href="{% url 'scan_qr' %}">Scan QR Code</a></li>
+            <li><a href="{% url 'about' %}">About</a></li> {% endcomment %}
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Django QR Code Scanner. All rights reserved.</p>
+    </footer>
+
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>
